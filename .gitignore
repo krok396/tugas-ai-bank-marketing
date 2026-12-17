@@ -2,3 +2,7 @@ __pycache__/
 *.py[cod]
 bank_extracted/
 .vscode/
+venv/
+.venv/
+.DS_Store
+Thumbs.db

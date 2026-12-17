@@ -1,3 +1,11 @@
+import sys
+from pathlib import Path
+
+EXP_DIR = Path(__file__).resolve().parent
+ROOT_DIR = EXP_DIR.parent
+if str(ROOT_DIR) not in sys.path:
+    sys.path.insert(0, str(ROOT_DIR))
+
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -11,7 +19,7 @@ from sklearn.pipeline import Pipeline
 
 from preprocess import build_preprocessor
 
-DATA_PATH = "bank_extracted/bank-full.csv"
+DATA_PATH = ROOT_DIR / "bank_extracted" / "bank-full.csv"
 SPLIT_RATIOS = [
     ("75:25", 0.25),
     ("80:20", 0.20),
@@ -130,7 +138,7 @@ def save_bar_chart(df, label_col, title, output_path):
 def main():
     X, y = load_full_dataset()
     dist = y.value_counts(normalize=True) * 100
-    print(f"Dataset: {DATA_PATH} ({len(X)} baris, {X.shape[1]} fitur)")
+    print(f"Dataset: {DATA_PATH.relative_to(ROOT_DIR)} ({len(X)} baris, {X.shape[1]} fitur)")
     print(f"Distribusi kelas -> no (0): {dist[0]:.2f}% | yes (1): {dist[1]:.2f}%\n")
 
     split_results = [evaluate_split(X, y, label, test_size) for label, test_size in SPLIT_RATIOS]
@@ -145,27 +153,32 @@ def main():
     print("\n=== 2. Uji Efek Imbalanced Dataset & Model Pembanding (Split 75:25) ===")
     print(imb_df.to_string(index=False, float_format=lambda v: f"{v:.4f}"))
 
-    split_df.to_csv("hasil_eksperimen_split.csv", index=False, float_format="%.4f")
-    imb_df.to_csv("hasil_eksperimen_model.csv", index=False, float_format="%.4f")
+    split_csv = EXP_DIR / "hasil_eksperimen_split.csv"
+    model_csv = EXP_DIR / "hasil_eksperimen_model.csv"
+    split_png = EXP_DIR / "grafik_eksperimen_split.png"
+    model_png = EXP_DIR / "grafik_eksperimen_model.png"
+
+    split_df.to_csv(split_csv, index=False, float_format="%.4f")
+    imb_df.to_csv(model_csv, index=False, float_format="%.4f")
 
     save_bar_chart(
         split_df,
         label_col="Rasio",
         title="Perbandingan Performa Logistic Regression Berdasarkan Rasio Split",
-        output_path="grafik_eksperimen_split.png",
+        output_path=split_png,
     )
     save_bar_chart(
         imb_df,
         label_col="Model",
         title="Perbandingan Model & Penanganan Imbalanced Dataset (Split 75:25)",
-        output_path="grafik_eksperimen_model.png",
+        output_path=model_png,
     )
 
-    print("\nOutput tersimpan:")
-    print("- hasil_eksperimen_split.csv")
-    print("- hasil_eksperimen_model.csv")
-    print("- grafik_eksperimen_split.png")
-    print("- grafik_eksperimen_model.png")
+    print("\nOutput tersimpan di folder experiments/:")
+    print(f"- {split_csv.relative_to(ROOT_DIR)}")
+    print(f"- {model_csv.relative_to(ROOT_DIR)}")
+    print(f"- {split_png.relative_to(ROOT_DIR)}")
+    print(f"- {model_png.relative_to(ROOT_DIR)}")
 
 
 if __name__ == "__main__":

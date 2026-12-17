@@ -23,14 +23,14 @@
 ## Fase 1 — Finalisasi `test.py` & Sinkronisasi Model Terbaik (Hari 1–2)
 
 ### Daftar Tugas
-- [ ] **1.1 Tarik kondisi repo terbaru** sebelum mulai mengedit (`git pull origin main`).
-- [ ] **1.2 Hapus UTF-8 BOM pada `test.py`:**
+- [x] **1.1 Tarik kondisi repo terbaru** sebelum mulai mengedit (`git pull origin main`).
+- [x] **1.2 Hapus UTF-8 BOM pada `test.py`:**
   - *Petunjuk:* Saat ini baris pertama `test.py` punya karakter tersembunyi UTF-8 BOM (`EF BB BF`) sebelum `import joblib`. Di VS Code, cek pojok kanan bawah (`UTF-8 with BOM`) → klik → pilih **Save with Encoding → UTF-8**.
-- [ ] **1.3 Tambahkan ekspor seluruh prediksi Data Test ke `hasil_prediksi_test.csv`:**
+- [x] **1.3 Tambahkan ekspor seluruh prediksi Data Test ke `hasil_prediksi_test.csv`:**
   - *Petunjuk:* Jangan mengubah isi/struktur asli `data_test.csv`. Baca `data_test.csv` ke DataFrame baru, tambahkan kolom hasil prediksi kelas (mis. kode `0`/`1`, label `no`/`yes`, dan opsional probabilitas kelas `yes`), lalu simpan ke `hasil_prediksi_test.csv` dengan `index=False`.
-- [ ] **1.4 Tambahkan metrik eksplisit & simpan grafik `confusion_matrix.png`:**
+- [x] **1.4 Tambahkan metrik eksplisit & simpan grafik `confusion_matrix.png`:**
   - *Petunjuk:* Pastikan output terminal menampilkan **Accuracy**, **Precision**, dan **Recall** secara jelas. Untuk plot, gunakan `matplotlib` (dengan backend non-GUI seperti `Agg` agar aman dijalankan di laptop mana pun) dan `ConfusionMatrixDisplay` dari `sklearn.metrics`, lalu simpan sebagai `confusion_matrix.png`.
-- [ ] **1.5 Jalankan `test.py` secara lokal** untuk memastikan tidak ada error dan kedua output (`hasil_prediksi_test.csv` & `confusion_matrix.png`) terbentuk dengan benar.
+- [x] **1.5 Jalankan `test.py` secara lokal** untuk memastikan tidak ada error dan kedua output (`hasil_prediksi_test.csv` & `confusion_matrix.png`) terbentuk dengan benar.
 
 ### Kriteria Selesai (*Definition of Done*)
 - `test.py` tersimpan sebagai UTF-8 biasa (tanpa BOM).
@@ -47,9 +47,9 @@
 ## Fase 2 — Dokumentasi Teknis (Hari 2–3)
 
 ### Daftar Tugas
-- [ ] **2.1 Buat `requirements.txt`:**
+- [x] **2.1 Buat `requirements.txt`:**
   - *Petunjuk:* Cantumkan seluruh library Python yang dipakai oleh `split_data.py`, `preprocess.py`, `train.py`, `test.py`, dan script eksperimen Anggota 2 (minimal `pandas`, `scikit-learn`, `joblib`, `matplotlib`, `numpy`).
-- [ ] **2.2 Buat `README.md`:**
+- [x] **2.2 Buat `README.md`:**
   - *Petunjuk:* Tulis ringkas dan jelas agar dosen/asisten bisa langsung menjalankan program tanpa bingung. Minimal memuat:
     1. Deskripsi singkat proyek & dataset (`bank-full.csv`, 45.211 baris, 17 kolom).
     2. Penjelasan fungsi tiap file `.py`.
