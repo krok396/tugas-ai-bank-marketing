@@ -50,16 +50,16 @@
 ## Fase 2 — Uji Clean Run di Laptop Sendiri & Screenshot Output (Hari 2–3)
 
 ### Daftar Tugas
-- [ ] **2.1 Tunggu Anggota 1 selesai push `test.py` (tanpa BOM), `requirements.txt`, dan `README.md`** lalu lakukan `git pull origin main` (atau clone ulang di folder baru).
-- [ ] **2.2 Lakukan *clean test* mengikuti `README.md` persis:**
+- [x] **2.1 Tunggu Anggota 1 selesai push `test.py` (tanpa BOM), `requirements.txt`, dan `README.md`** lalu lakukan `git pull origin main` (atau clone ulang di folder baru).
+- [x] **2.2 Lakukan *clean test* mengikuti `README.md` persis:**
   - *Petunjuk:* Buat virtual environment bersih (`python -m venv venv`), install `pip install -r requirements.txt`, lalu jalankan berurutan:
     1. `python split_data.py`
     2. `python train.py`
     3. `python test.py`
-- [ ] **2.3 Verifikasi seluruh output yang dihasilkan:**
+- [x] **2.3 Verifikasi seluruh output yang dihasilkan:**
   - Cek jumlah baris `data_train.csv` + `data_test.csv` = **45.211**.
   - Cek `model_bank.joblib`, `hasil_prediksi_test.csv`, dan `confusion_matrix.png` berhasil dibuat tanpa error.
-- [ ] **2.4 Ambil *screenshot* rapi** (font terminal terbaca jelas, tidak terpotong) untuk Slide Presentasi:
+- [x] **2.4 Ambil *screenshot* rapi** (font terminal terbaca jelas, tidak terpotong) untuk Slide Presentasi:
   - Screenshot eksekusi & output terminal `split_data.py`
   - Screenshot eksekusi & output terminal `train.py`
   - Screenshot eksekusi & output terminal `test.py`
@@ -77,16 +77,16 @@
 ## Fase 3 — Contoh Perhitungan Manual Logistic Regression (Hari 3–4)
 
 ### Daftar Tugas
-- [ ] **3.1 Pilih 1 baris sampel dari `data_test.csv` versi final** (misalnya baris pertama / `index=0`, catat seluruh 16 nilai fitur dan label aktual `y`).
-- [ ] **3.2 Ambil parameter model asli dari `model_bank.joblib`** agar hitungan manual 100% cocok dengan program:
+- [x] **3.1 Pilih 1 baris sampel dari `data_test.csv` versi final** (misalnya baris pertama / `index=0`, catat seluruh 16 nilai fitur dan label aktual `y`).
+- [x] **3.2 Ambil parameter model asli dari `model_bank.joblib`** agar hitungan manual 100% cocok dengan program:
   - *Petunjuk:* Dari objek `Pipeline` di `model_bank.joblib`, akses `named_steps["prep"]` untuk mengambil `mean_` & `scale_` dari `StandardScaler` serta daftar kategori dari `OneHotEncoder`, dan akses `named_steps["clf"]` untuk mengambil bobot `coef_[0]` serta bias `intercept_[0]`.
-- [ ] **3.3 Susun langkah perhitungan manual dari input sampai output secara runtut:**
+- [x] **3.3 Susun langkah perhitungan manual dari input sampai output secara runtut:**
   1. **Standardisasi fitur numerik (`StandardScaler`):** $x'_j = \frac{x_j - \mu_j}{\sigma_j}$ untuk ketujuh fitur numerik (`age`, `balance`, `day`, `duration`, `campaign`, `pdays`, `previous`).
   2. **Pengkodean fitur kategorikal (`OneHotEncoder`):** tunjukkan kolom kategori yang aktif bernilai `1` (sedangkan kategori lainnya bernilai `0` sehingga kontribusinya `0`).
   3. **Kombinasi linear:** $z = \sum (w_i \cdot x'_i) + b$.
   4. **Fungsi sigmoid:** $\sigma(z) = \frac{1}{1 + e^{-z}}$ untuk memperoleh probabilitas kelas `yes (1)`.
   5. **Keputusan kelas akhir:** `yes (1)` jika $\sigma(z) \ge 0.5$, selain itu `no (0)`.
-- [ ] **3.4 Verifikasi kecocokan:** bandingkan hasil probabilitas & kelas dari hitungan manual dengan `model.predict_proba()` dan `model.predict()` pada baris yang sama.
+- [x] **3.4 Verifikasi kecocokan:** bandingkan hasil probabilitas & kelas dari hitungan manual dengan `model.predict_proba()` dan `model.predict()` pada baris yang sama.
 
 ### Kriteria Selesai (*Definition of Done*)
 - Seluruh 5 langkah perhitungan tertulis rapi (bisa dalam tabel/catatan Markdown atau langsung di draft slide).
@@ -100,7 +100,7 @@
 ## Fase 4 — Penyusunan File Presentasi (Slide) (Hari 4–5)
 
 ### Daftar Tugas
-- [ ] **4.1 Susun `Presentasi_Tugas_AI.pptx`** dengan alur presentasi yang ringkas dan mudah dipresentasikan dalam 5–10 menit:
+- [x] **4.1 Susun `Presentasi_Tugas_AI.pptx`** dengan alur presentasi yang ringkas dan mudah dipresentasikan dalam 5–10 menit:
   - *Petunjuk — Konten wajib di Slide:*
     1. **Slide Judul:** Judul studi kasus, Nama & NIM kedua anggota, Kelas, Universitas Widyatama.
     2. **Latar Belakang & Dataset:** Pemilihan UCI Bank Marketing (`bank-full.csv`, 45.211 baris, 16 fitur + target `y`, ketimpangan kelas 88,3% vs 11,7%).
