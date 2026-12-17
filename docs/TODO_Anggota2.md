@@ -59,7 +59,7 @@
 - [x] **2.3 Verifikasi seluruh output yang dihasilkan:**
   - Cek jumlah baris `data_train.csv` + `data_test.csv` = **45.211**.
   - Cek `model_bank.joblib`, `hasil_prediksi_test.csv`, dan `confusion_matrix.png` berhasil dibuat tanpa error.
-- [ ] **2.4 Ambil *screenshot* rapi** (font terminal terbaca jelas, tidak terpotong) untuk Slide Presentasi:
+- [x] **2.4 Ambil *screenshot* rapi** (font terminal terbaca jelas, tidak terpotong) untuk Slide Presentasi:
   - Screenshot eksekusi & output terminal `split_data.py`
   - Screenshot eksekusi & output terminal `train.py`
   - Screenshot eksekusi & output terminal `test.py`
