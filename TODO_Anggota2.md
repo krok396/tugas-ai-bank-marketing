@@ -23,18 +23,18 @@
 ## Fase 1 — Eksperimen Split & Review `preprocess.py` / `train.py` (Hari 1–2)
 
 ### Daftar Tugas
-- [ ] **1.1 Tarik kondisi repo terbaru** (`git pull origin main`).
-- [ ] **1.2 Review `preprocess.py` dan `train.py`:**
+- [x] **1.1 Tarik kondisi repo terbaru** (`git pull origin main`).
+- [x] **1.2 Review `preprocess.py` dan `train.py`:**
   - *Petunjuk:* Pastikan `preprocess.py` memetakan target `no -> 0`, `yes -> 1` tanpa mengubah struktur kolom input, menggunakan `StandardScaler` untuk fitur numerik dan `OneHotEncoder(handle_unknown="ignore")` untuk fitur kategorikal. Pastikan `train.py` mencetak akurasi train & `classification_report` lalu menyimpan `model_bank.joblib`.
-- [ ] **1.3 Buat dan jalankan script eksperimen perbandingan rasio split** (mis. `eksperimen_split.py`):
+- [x] **1.3 Buat dan jalankan script eksperimen perbandingan rasio split** (mis. `eksperimen_split.py`):
   - *Petunjuk:* Gunakan dataset utuh `bank_extracted/bank-full.csv` (jangan potong baris). Jalankan `train_test_split(..., stratify=y, random_state=42)` untuk 3 rasio wajib:
     - **75:25** (`test_size=0.25`)
     - **80:20** (`test_size=0.20`)
     - **90:10** (`test_size=0.10`)
   - Catat **Accuracy**, **Precision**, dan **Recall** (khususnya kelas `yes` dan/atau rata-rata macro) untuk setiap rasio.
-- [ ] **1.4 *(Opsional tapi disarankan)* Uji efek *imbalanced dataset* (~88,3% `no` vs ~11,7% `yes`):**
+- [x] **1.4 *(Opsional tapi disarankan)* Uji efek *imbalanced dataset* (~88,3% `no` vs ~11,7% `yes`):**
   - *Petunjuk:* Bandingkan `LogisticRegression` default dengan `LogisticRegression(class_weight="balanced")` atau 1 model pembanding (mis. `RandomForestClassifier` / `DecisionTreeClassifier`) agar punya analisis kuat saat tanya jawab dosen.
-- [ ] **1.5 Simpan ringkasan tabel hasil eksperimen** (mis. ke CSV atau catatan rapi) dan buat grafik batang perbandingan jika perlu untuk slide.
+- [x] **1.5 Simpan ringkasan tabel hasil eksperimen** (mis. ke CSV atau catatan rapi) dan buat grafik batang perbandingan jika perlu untuk slide.
 
 ### Kriteria Selesai (*Definition of Done*)
 - Semua 3 rasio split (**75:25**, **80:20**, **90:10**) sudah diuji dengan `stratify` dan `random_state=42`.

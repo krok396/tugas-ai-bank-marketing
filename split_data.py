@@ -10,7 +10,7 @@ print("Jumlah kolom (atribut + target):", df.shape[1])
 
 train_df, test_df = train_test_split(
     df,
-    test_size=0.20,
+    test_size=0.25,
     random_state=42,
     stratify=df["y"]
 )
