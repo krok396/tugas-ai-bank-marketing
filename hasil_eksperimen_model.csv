@@ -1,0 +1,4 @@
+Model,Train,Test,Accuracy,Precision (yes),Recall (yes),F1 (yes),Precision (macro),Recall (macro)
+LogReg (default),33908,11303,0.9014,0.6432,0.3517,0.4548,0.7811,0.6629
+LogReg (balanced),33908,11303,0.8479,0.4224,0.8169,0.5568,0.6974,0.8345
+RandomForest (default),33908,11303,0.9065,0.6679,0.3986,0.4993,0.7962,0.6862
