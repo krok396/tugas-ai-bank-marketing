@@ -11,16 +11,38 @@ Program ini membangun model klasifikasi **Logistic Regression** untuk memprediks
 
 ---
 
-## 2. Penjelasan File Program
+## 2. Struktur Repositori
+```text
+tugas-ai-bank-marketing/
+├── bank_extracted/              # Dataset asli UCI Bank Marketing (bank-full.csv)
+├── docs/                        # Dokumen rencana kerja & checklist internal
+├── experiments/                 # Script, tabel CSV, & grafik eksperimen rasio split/model
+├── screenshot/                  # Screenshot output program untuk presentasi
+├── split_data.py                # Pembagian data stratified 75:25
+├── preprocess.py                # Mapping target, StandardScaler, & OneHotEncoder
+├── train.py                     # Pelatihan Pipeline Logistic Regression
+├── test.py                      # Evaluasi Data Test, ekspor prediksi CSV & confusion matrix
+├── data_train.csv               # Data Train (33.908 baris)
+├── data_test.csv                # Data Test (11.303 baris)
+├── hasil_prediksi_test.csv      # Hasil prediksi Data Test + probabilitas
+├── model_bank.joblib            # Model Logistic Regression terlatih
+├── confusion_matrix.png         # Visualisasi Confusion Matrix Data Test
+├── requirements.txt             # Daftar dependensi Python
+└── README.md
+```
+
+---
+
+## 3. Penjelasan File Program
 - `split_data.py` — Membaca `bank_extracted/bank-full.csv`, membagi data secara *stratified* dengan rasio 75:25 (`test_size=0.25`, `random_state=42`), dan menyimpannya ke `data_train.csv` dan `data_test.csv`.
 - `preprocess.py` — Memuat `data_train.csv` & `data_test.csv`, memetakan target `no -> 0` dan `yes -> 1`, serta membangun `ColumnTransformer` (`StandardScaler` untuk fitur numerik dan `OneHotEncoder(handle_unknown="ignore")` untuk fitur kategorikal).
 - `train.py` — Melatih `Pipeline` (`preprocess` + `LogisticRegression(max_iter=1000, random_state=42)`) pada Data Train, mencetak akurasi & `classification_report`, lalu menyimpan model ke `model_bank.joblib`.
 - `test.py` — Memuat `model_bank.joblib`, mengevaluasi model pada Data Test (Accuracy, Precision, Recall, Confusion Matrix, `classification_report`), mengekspor hasil prediksi ke `hasil_prediksi_test.csv`, dan menyimpan visualisasi ke `confusion_matrix.png`.
-- `eksperimen_split.py` — Script eksperimen pembanding rasio split (`75:25`, `80:20`, `90:10`) serta uji efek *imbalanced dataset* (`class_weight="balanced"` dan `RandomForestClassifier`).
+- `experiments/eksperimen_split.py` — Script eksperimen pembanding rasio split (`75:25`, `80:20`, `90:10`) serta uji efek *imbalanced dataset* (`class_weight="balanced"` dan `RandomForestClassifier`).
 
 ---
 
-## 3. Cara Instalasi
+## 4. Cara Instalasi
 Disarankan menggunakan virtual environment Python:
 
 ```bash
@@ -35,7 +57,7 @@ pip install -r requirements.txt
 
 ---
 
-## 4. Urutan Menjalankan Program
+## 5. Urutan Menjalankan Program
 Jalankan perintah berikut secara berurutan dari direktori utama repositori:
 
 ```bash
@@ -47,13 +69,14 @@ python test.py
 *(Opsional)* Untuk menjalankan ulang eksperimen perbandingan rasio split dan model:
 
 ```bash
-python eksperimen_split.py
+python experiments/eksperimen_split.py
 ```
 
 ---
 
-## 5. File Output yang Dihasilkan
+## 6. File Output yang Dihasilkan
 - `data_train.csv` & `data_test.csv` — Hasil pembagian dataset (33.908 baris train, 11.303 baris test).
 - `model_bank.joblib` — Model `Pipeline` Logistic Regression terlatih.
 - `hasil_prediksi_test.csv` — Salinan `data_test.csv` yang dilengkapi kolom `prediksi_kode` (`0`/`1`), `prediksi_label` (`no`/`yes`), dan `probabilitas_yes`.
 - `confusion_matrix.png` — Visualisasi *confusion matrix* pada Data Test.
+- `experiments/hasil_eksperimen_*.csv` & `experiments/grafik_eksperimen_*.png` — Ringkasan tabel & grafik batang hasil eksperimen.
