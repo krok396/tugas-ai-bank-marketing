@@ -100,7 +100,7 @@
 ## Fase 4 — Penyusunan File Presentasi (Slide) (Hari 4–5)
 
 ### Daftar Tugas
-- [ ] **4.1 Susun `Presentasi_Tugas_AI.pptx`** dengan alur presentasi yang ringkas dan mudah dipresentasikan dalam 5–10 menit:
+- [x] **4.1 Susun `Presentasi_Tugas_AI.pptx`** dengan alur presentasi yang ringkas dan mudah dipresentasikan dalam 5–10 menit:
   - *Petunjuk — Konten wajib di Slide:*
     1. **Slide Judul:** Judul studi kasus, Nama & NIM kedua anggota, Kelas, Universitas Widyatama.
     2. **Latar Belakang & Dataset:** Pemilihan UCI Bank Marketing (`bank-full.csv`, 45.211 baris, 16 fitur + target `y`, ketimpangan kelas 88,3% vs 11,7%).
